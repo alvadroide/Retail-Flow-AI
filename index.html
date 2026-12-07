@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retail Flow AI | Gestión Inteligente de Filas y Cajas para Supermercados</title>
+  <meta name="description" content="Retail Flow AI: software híbrido de gestión inteligente de filas y cajas para supermercados e hipermercados. Vender más con las cajas que el comercio ya tiene, sin cámaras ni hardware invasivo.">
+  <meta name="keywords" content="Retail Flow AI, gestión de filas, supermercados, hipermercados, retail Chile, Hackathon del Comercio 2026, Cámara de Comercio de Santiago, optimización de cajas, horas punta">
+  <meta name="author" content="Equipo Retail Flow AI">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://alvadroide.github.io/retail-flow-ai-pitch/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Retail Flow AI">
+  <meta property="og:title" content="Retail Flow AI — Vender más con las cajas que el comercio ya tiene">
+  <meta property="og:description" content="Gestión híbrida de filas y redistribución dinámica de cajas para supermercados e hipermercados. Hackathon del Comercio 2026 (CCS - Desafío D04).">
+  <meta property="og:url" content="https://alvadroide.github.io/retail-flow-ai-pitch/">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Retail Flow AI | Gestión Inteligente de Filas y Cajas">
+  <meta name="twitter:description" content="Atención híbrida (fila normal + QR/tótem) y redistribución dinámica de cajas en hora punta sin sumar personal ni hardware invasivo.">
+
+  <!-- Favicon SVG inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1F3A'/%3E%3Cpath d='M7 22h18M9 17h4v5H9zM14.5 13h4v9h-4zM20 9h4v13h-4z' stroke='%2310B981' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Retail Flow AI",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es-CL",
+    "description": "Software de gestión inteligente de filas y redistribución dinámica de cajas para supermercados e hipermercados, combinando fila tradicional con atención inteligente por QR o tótem.",
+    "audience": {
+      "@type": "BusinessAudience",
+      "audienceType": "Supermercados e hipermercados"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Los clientes necesitan descargar una aplicación para usar Retail Flow AI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Retail Flow AI funciona en modalidad híbrida: los clientes pueden seguir usando la fila física tradicional sin barreras, o ingresar al canal inteligente escaneando un código QR desde su teléfono o usando un tótem físico en el local."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Requiere instalar cámaras con visión computacional o abrir más cajas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Las cámaras, estaciones inteligentes y apertura de cajas adicionales quedan deliberadamente fuera del alcance. El sistema busca aprovechar mejor las cajas existentes mediante software."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué ocurre si falla la predicción de aprendizaje automático?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La operación diaria no se detiene. Los modelos predictivos apoyan el pronóstico y monitoreo, pero la asignación final utiliza reglas causales basadas en carga observable y cuenta con un método alternativo si falla la predicción."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-mid: #132E52;
+      --navy-soft: #EBF1F8;
+      --emerald: #0B7A5C;
+      --emerald-bright: #10B981;
+      --emerald-bg: #E7F6F1;
+      --emerald-border: #A7DFCE;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
+      --amber-border: #F59E0B;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-400: #94A3B8;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg: #FFFFFF;
+      --bg-alt: #F7F9FC;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 28px rgba(11, 31, 58, 0.06);
+      --max-w: 1040px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 19px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--slate-900);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--navy);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      z-index: 1000;
+      border-radius: 6px;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    .container {
+      width: 90%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--slate-200);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #34D399;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .main-nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 1.4rem;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--slate-700);
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .main-nav a:hover, .main-nav a:focus { color: var(--emerald); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0B1F3A 0%, #132E52 62%, #0F3B4C 100%);
+      color: #FFFFFF;
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 1.15rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #A7F3D0;
+    }
+
+    .hero h1 {
+      margin: 0 0 1.15rem;
+      font-size: clamp(2.3rem, 3.8vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hero h1 span { color: #34D399; }
+
+    .lead {
+      margin: 0 0 2rem;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #E2E8F0;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary { background: #10B981; color: #06281E; }
+    .btn-primary:hover { background: #34D399; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #FFFFFF;
+    }
+
+    .hero-board {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 1.75rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .board-title { font-size: 0.95rem; font-weight: 700; color: #FFFFFF; margin: 0; }
+
+    .board-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+
+    .board-lanes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .mini-lane {
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-lane.normal {
+      background: rgba(255, 255, 255, 0.11);
+      color: #F1F5F9;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .mini-lane.smart {
+      background: rgba(16, 185, 129, 0.18);
+      color: #D1FAE5;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .board-foot { font-size: 0.88rem; color: #CBD5E1; margin: 0; line-height: 1.45; }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2.5rem 0 0;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: center;
+    }
+
+    .hero-facts dt {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+    .hero-facts dd { margin: 0; font-size: 1rem; font-weight: 600; color: #FFFFFF; }
+
+    /* Sections */
+    .section { padding: 4.5rem 0; }
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-head { margin: 0 auto 2.5rem; text-align: center; max-width: 780px; }
+
+    .section-kicker {
+      display: inline-block;
+      margin: 0 0 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald);
+    }
+
+    .section h2 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .section-intro {
+      margin: 0 auto;
+      font-size: 1.12rem;
+      color: var(--slate-600);
+      max-width: 64ch;
+    }
+
+    .subsection-title {
+      margin: 3rem 0 1.35rem;
+      font-size: 1.4rem;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-accent-navy { border-top: 5px solid var(--navy); }
+    .card-accent-emerald { border-top: 5px solid var(--emerald); }
+    .card-accent-amber { border-top: 5px solid var(--amber); }
+
+    .card h3 { margin: 0 0 0.7rem; font-size: 1.32rem; color: var(--navy); }
+
+    .card-meta {
+      display: inline-block;
+      margin: 0 0 1rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: var(--slate-100);
+      font-size: 0.85rem;
+      color: var(--slate-700);
+      font-weight: 700;
+    }
+
+    .card p { margin: 0 0 0.9rem; color: var(--slate-700); }
+    .card p:last-child { margin-bottom: 0; }
+
+    .clean-list { margin: 0; padding-left: 1.25rem; color: var(--slate-700); }
+    .clean-list li { margin-bottom: 0.7rem; }
+    .clean-list li:last-child { margin-bottom: 0; }
+
+    /* Steps */
+    .steps-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.15rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      box-shadow: var(--shadow);
+      flex: 1 1 280px;
+      max-width: 330px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+    }
+
+    .step-card h4 { margin: 0 0 0.45rem; font-size: 1.06rem; color: var(--navy); line-height: 1.3; }
+    .step-card p { margin: 0; font-size: 0.95rem; color: var(--slate-600); line-height: 1.5; }
+
+    /* ==========================================================================
+       SIMULADOR OPERATIVO INTERACTIVO DE SALA DE CAJAS (PROFESIONAL)
+       ========================================================================== */
+    .console-shell {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 18px;
+      border: 1px solid #1E293B;
+      box-shadow: 0 22px 48px rgba(11, 31, 58, 0.18);
+      overflow: hidden;
+    }
+
+    .console-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.2rem 1.6rem;
+      background: #0B1324;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .console-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .live-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #64748B;
+      display: inline-block;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .live-dot.running {
+      background: #10B981;
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.22);
+    }
+
+    .console-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .console-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+
+    .store-switcher {
+      display: inline-flex;
+      background: #1E293B;
+      padding: 0.25rem;
+      border-radius: 10px;
+      gap: 0.25rem;
+    }
+
+    .store-btn {
+      background: transparent;
+      color: #CBD5E1;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .store-btn.is-active {
+      background: #10B981;
+      color: #06281E;
+    }
+
+    .console-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.6rem;
+      background: #111C33;
+      border-bottom: 1px solid #1E293B;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #F8FAFC;
+      border-radius: 9px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ctrl-btn:hover { background: #334155; }
+
+    .ctrl-btn-play {
+      background: #10B981;
+      border-color: #10B981;
+      color: #06281E;
+    }
+    .ctrl-btn-play:hover { background: #34D399; }
+
+    .ctrl-btn-smart {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: #10B981;
+      color: #6EE7B7;
+    }
+    .ctrl-btn-smart:hover { background: rgba(16, 185, 129, 0.28); }
+
+    .ctrl-btn-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: #F59E0B;
+      color: #FCD34D;
+    }
+    .ctrl-btn-warn:hover { background: rgba(245, 158, 11, 0.25); }
+
+    .supervisor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      background: #0B1324;
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #1E293B;
+    }
+
+    .sup-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      font-weight: 700;
+    }
+
+    .sup-split {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .sup-split .c-norm { color: #CBD5E1; }
+    .sup-split .c-smart { color: #34D399; }
+
+    .sup-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .sup-btn:hover { background: #334155; }
+
+    .fallback-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      cursor: pointer;
+      padding-left: 0.5rem;
+      border-left: 1px solid #334155;
+    }
+    .fallback-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: #F59E0B;
+      cursor: pointer;
+    }
+
+    /* KPI Strip inside console */
+    .console-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      padding: 1.25rem 1.6rem 0.5rem;
+    }
+
+    .ckpi {
+      background: #162238;
+      border: 1px solid #24344F;
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .ckpi-label {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .ckpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .ckpi-sub {
+      font-size: 0.78rem;
+      color: #6EE7B7;
+      margin-top: 0.2rem;
+    }
+
+    /* Main workspace: Lanes + Orchestrator Feed */
+    .console-body {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.15rem;
+      padding: 1.1rem 1.4rem 1.4rem;
+    }
+
+    .lanes-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.75rem;
+      align-content: start;
+    }
+
+    .lane-card {
+      background: #162238;
+      border: 1px solid #263652;
+      border-radius: 12px;
+      padding: 0.95rem;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .lane-card.is-smart {
+      border-top: 4px solid #10B981;
+    }
+    .lane-card.is-normal {
+      border-top: 4px solid #94A3B8;
+    }
+    .lane-card.is-transition {
+      border-top: 4px solid #F59E0B;
+      background: #231F1A;
+      border-color: #92400E;
+    }
+    .lane-card.flash {
+      box-shadow: 0 0 0 2px #34D399;
+    }
+
+    .lane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .lane-id {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+    }
+
+    .lane-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+    }
+    .badge-norm { background: rgba(148, 163, 184, 0.2); color: #E2E8F0; }
+    .badge-smrt { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; }
+    .badge-tran { background: rgba(245, 158, 11, 0.25); color: #FCD34D; }
+
+    .lane-status {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      margin-bottom: 0.5rem;
+      min-height: 1.3em;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: #0B1324;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #38BDF8;
+      transition: width 0.35s ease;
+    }
+    .is-smart .progress-fill { background: #10B981; }
+    .is-transition .progress-fill { background: #F59E0B; }
+
+    .queue-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      min-height: 22px;
+      margin-bottom: 0.45rem;
+    }
+
+    .q-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #0B1324;
+      color: #CBD5E1;
+      border: 1px solid #334155;
+    }
+    .q-pill.smart-q {
+      border-color: #059669;
+      color: #A7F3D0;
+    }
+
+    .lane-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #94A3B8;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 0.45rem;
+    }
+
+    /* Orchestrator Feed */
+    .feed-panel {
+      background: #0B1324;
+      border: 1px solid #1E293B;
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      max-height: 460px;
+    }
+
+    .feed-title {
+      margin: 0 0 0.75rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .feed-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .feed-item {
+      background: #142038;
+      border: 1px solid #223250;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: #E2E8F0;
+    }
+
+    .feed-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+      text-transform: uppercase;
+    }
+    .tag-ro { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
+    .tag-sup { background: rgba(245, 158, 11, 0.22); color: #FCD34D; }
+    .tag-norm { background: rgba(148, 163, 184, 0.22); color: #E2E8F0; }
+    .tag-bkp { background: rgba(239, 68, 68, 0.22); color: #FCA5A5; }
+
+    .console-disclaimer {
+      padding: 0.85rem 1.6rem;
+      background: #09101E;
+      border-top: 1px solid #1E293B;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+
+    /* Callout */
+    .callout {
+      margin: 2rem auto 0;
+      max-width: 860px;
+      text-align: center;
+      padding: 1.35rem 1.75rem;
+      background: var(--navy-soft);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      font-size: 1.04rem;
+      color: var(--navy);
+    }
+
+    /* Metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .metric-card {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
+
+    .metric-value {
+      margin: 0 0 0.35rem;
+      font-size: 2.85rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .metric-card h3 { margin: 0 0 0.55rem; font-size: 1.18rem; color: var(--navy); }
+    .metric-card p:last-child { margin: 0; font-size: 0.98rem; color: var(--slate-600); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+    th, td { text-align: left; padding: 1.15rem 1.35rem; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+    thead th { background: var(--navy); color: #FFFFFF; font-weight: 700; font-size: 0.98rem; }
+    tbody tr:nth-child(even) { background: #FAFBFD; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+    tbody th { color: var(--navy); font-weight: 700; width: 24%; }
+
+    .status-banner {
+      margin: 0 auto 1.75rem;
+      max-width: 900px;
+      text-align: center;
+      padding: 1.25rem 1.6rem;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #78350F;
+      font-size: 1.02rem;
+    }
+
+    .roadmap-grid { margin-top: 2rem; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(11, 31, 58, 0.08);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; }
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .faq-item summary { cursor: pointer; font-weight: 700; font-size: 1.06rem; color: var(--navy); line-height: 1.4; }
+    .faq-item p { margin: 0.85rem 0 0; color: var(--slate-600); font-size: 0.98rem; }
+
+    /* Footer */
+    .site-footer { padding: 3.75rem 0; background: var(--navy); color: #F8FAFC; }
+    .footer-inner { text-align: center; max-width: 960px; margin: 0 auto; }
+    .closing-statement { margin: 0 0 1rem; font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 800; line-height: 1.3; color: #FFFFFF; }
+    .closing-statement span { color: #34D399; }
+    .footer-meta { margin: 0; font-size: 0.95rem; color: #CBD5E1; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .hero-grid, .console-body { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .metrics-grid { grid-template-columns: 1fr; }
+      .console-kpis { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      html { font-size: 16.5px; }
+      .grid-2, .hero-facts, .faq-list, .steps-grid, .console-kpis { grid-template-columns: 1fr; }
+      .brand-tag { display: none; }
+      .nav-toggle { display: inline-block; }
+      .main-nav {
+        display: none;
+        position: absolute;
+        left: 0; right: 0; top: 76px;
+        background: #FFFFFF;
+        border-bottom: 1px solid var(--slate-200);
+        padding: 1rem 1.5rem;
+        box-shadow: var(--shadow);
+      }
+      .main-nav.is-open { display: block; }
+      .main-nav ul { flex-direction: column; gap: 0.85rem; }
+    }
+
+    @media print {
+      html { font-size: 13px; }
+      .site-header, .hero-actions, .console-toolbar, .store-switcher { display: none; }
+      .hero { background: #FFFFFF; color: #000000; padding: 1.5rem 0; }
+      .hero h1, .hero .lead, .hero-facts dd { color: #000000; }
+      .hero-board { display: none; }
+      .section { padding: 1.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Retail Flow AI inicio">
+        <span class="brand-mark" aria-hidden="true">RF</span>
+        <span>Retail Flow AI</span>
+        <span class="brand-tag">CCS &middot; D04</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú de navegación">
+        Menú
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#problema">Problema</a></li>
+          <li><a href="#simulador">Simulador en vivo</a></li>
+          <li><a href="#arquitectura">Tecnología</a></li>
+          <li><a href="#valor">Valor y Metas</a></li>
+          <li><a href="#hoja-de-ruta">Implementación</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Hackathon del Comercio 2026 &middot; Cámara de Comercio de Santiago &middot; Desafío D04</p>
+            <h1 id="hero-title">Vender más con <span>las cajas que el comercio ya tiene.</span></h1>
+            <p class="lead">
+              <strong>Retail Flow AI</strong> es un software de gestión inteligente de filas y cajas para supermercados e hipermercados. Reducimos la incertidumbre en hora punta, ordenamos la atención sin excluir a nadie y buscamos evitar ventas perdidas por esperas excesivas.
+            </p>
+            <div class="hero-actions">
+              <a href="#simulador" class="btn btn-primary">Probar simulador de cajas</a>
+              <a href="#hoja-de-ruta" class="btn btn-outline">Ver plan de implementación</a>
+            </div>
+          </div>
+
+          <aside class="hero-board" aria-label="Ejemplo visual de reparto de cajas en un local de 8 cajas">
+            <div class="board-head">
+              <p class="board-title">Sala de cajas &middot; Ejemplo 8 cajas fijas</p>
+              <span class="board-pill">Hora punta</span>
+            </div>
+            <div class="board-lanes">
+              <div class="mini-lane normal"><span>Caja 1</span><span>Normal</span></div>
+              <div class="mini-lane smart"><span>Caja 4</span><span>Inteligente</span></div>
+              <div class="mini-lane normal"><span>Caja 2</span><span>Normal</span></div>
+              <div class="mini-lane smart"><span>Caja 5</span><span>Inteligente</span></div>
+              <div class="mini-lane normal"><span>Caja 3</span><span>Normal</span></div>
+              <div class="mini-lane smart"><span>Caja 6</span><span>Inteligente</span></div>
+              <div class="mini-lane smart"><span>Caja 7</span><span>Inteligente</span></div>
+              <div class="mini-lane smart"><span>Caja 8</span><span>Inteligente</span></div>
+            </div>
+            <p class="board-foot">
+              El reparto se ajusta según la demanda reciente (3 normales / 5 inteligentes), cerrando compromisos activos antes de cambiar una caja. <strong>Nunca se convierte en 9 cajas.</strong>
+            </p>
+          </aside>
+        </div>
+
+        <dl class="hero-facts" aria-label="Ficha rápida del proyecto">
+          <div>
+            <dt>Mercado objetivo</dt>
+            <dd>Supermercados e hipermercados (5, 8 y 12 cajas; adaptación a 1 caja)</dd>
+          </div>
+          <div>
+            <dt>Usuarios contemplados</dt>
+            <dd>Clientes con o sin smartphone, cajeros y supervisores del local</dd>
+          </div>
+          <div>
+            <dt>Restricción operacional</dt>
+            <dd>Capacidad fija: sin abrir cajas adicionales ni sumar dotación</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 01. EL PROBLEMA -->
+    <section id="problema" class="section" aria-labelledby="problema-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">01 &middot; El problema en el retail</p>
+          <h2 id="problema-title">En hora punta, las filas desiguales cuestan clientes y ventas</h2>
+          <p class="section-intro">
+            Cuando sube la demanda en un supermercado, una fila avanza rápido mientras la de al lado queda completamente trabada. Ese desbalance afecta al mismo tiempo al cliente que espera y al negocio que pierde transacciones.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-accent-amber">
+            <h3>Perspectiva del cliente</h3>
+            <ul class="clean-list">
+              <li><strong>Filas largas y desbalanceadas:</strong> elegir una caja se convierte en una apuesta y genera frustración inmediata.</li>
+              <li><strong>Incertidumbre en la espera:</strong> no saber cuánto falta impulsa el abandono del carro antes de pasar por caja.</li>
+              <li><strong>Brecha digital:</strong> no todos los clientes tienen teléfono inteligente ni quieren instalar una aplicación para pagar.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-navy">
+            <h3>Perspectiva del supermercado</h3>
+            <ul class="clean-list">
+              <li><strong>Potencial pérdida de ventas:</strong> cada persona que abandona su compra en hora punta es ingreso que no vuelve.</li>
+              <li><strong>Capacidad fija y costos rígidos:</strong> abrir cajas adicionales o contratar más cajeros no siempre es viable.</li>
+              <li><strong>Operación reactiva:</strong> cuesta redistribuir la demanda entre cajas a tiempo sin provocar desorden en sala.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. SIMULADOR INTERACTIVO + FLUJO -->
+    <section id="simulador" class="section section-alt" aria-labelledby="solucion-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">02 &middot; Experiencia híbrida y sala de cajas interactiva</p>
+          <h2 id="solucion-title">Prueba cómo Retail Flow AI coordina una sala de cajas real</h2>
+          <p class="section-intro">
+            Dos modalidades conviven en el mismo local: <strong>Atención Normal</strong> (fila física tradicional sin barreras) y <strong>Atención Inteligente</strong> (QR o tótem). Interactúa con esta consola demostrativa para ver cómo el motor RO asigna turnos por carga observable, recupera inasistencias y cambia cajas cerrando compromisos activos.
+          </p>
+        </div>
+
+        <!-- CONSOLA INTERACTIVA DE SALA DE CAJAS -->
+        <div class="console-shell" aria-label="Simulador interactivo de sala de cajas Retail Flow AI">
+          <div class="console-topbar">
+            <div class="console-title-wrap">
+              <span class="live-dot" id="live-dot" aria-hidden="true"></span>
+              <div>
+                <h3 class="console-title">Consola de Supervisor &middot; Orquestador de Sala</h3>
+                <p class="console-sub" id="console-mode-label">Motor RO activo + Pronóstico M1–M4 (rangos de incertidumbre)</p>
+              </div>
+            </div>
+
+            <div class="store-switcher" role="group" aria-label="Seleccionar tamaño de local">
+              <button type="button" class="store-btn" data-lanes="5">Local 5 cajas</button>
+              <button type="button" class="store-btn is-active" data-lanes="8">Local 8 cajas</button>
+              <button type="button" class="store-btn" data-lanes="12">Local 12 cajas</button>
+            </div>
+          </div>
+
+          <div class="console-toolbar">
+            <div class="action-group">
+              <button type="button" class="ctrl-btn ctrl-btn-play" id="btn-toggle-run">▶ Iniciar flujo en vivo</button>
+              <button type="button" class="ctrl-btn" id="btn-add-normal">+ Cliente Normal</button>
+              <button type="button" class="ctrl-btn ctrl-btn-smart" id="btn-add-smart">+ Cliente Inteligente (QR/Tótem)</button>
+              <button type="button" class="ctrl-btn ctrl-btn-warn" id="btn-noshow">⚡ Simular inasistencia</button>
+              <button type="button" class="ctrl-btn" id="btn-reset">↺ Reiniciar</button>
+            </div>
+
+            <div class="supervisor-bar">
+              <span class="sup-label">Reparto fijo:</span>
+              <button type="button" class="sup-btn" id="btn-less-smart" title="Pasar una caja a atención normal">−</button>
+              <span class="sup-split">
+                <span class="c-norm"><span id="lbl-norm">3</span> Norm</span> /
+                <span class="c-smart"><span id="lbl-smart">5</span> Intel</span>
+              </span>
+              <button type="button" class="sup-btn" id="btn-more-smart" title="Pasar una caja a atención inteligente">+</button>
+
+              <label class="fallback-toggle" title="Simula una caída del servidor de ML para mostrar que el motor RO sigue operando">
+                <input type="checkbox" id="chk-fallback">
+                <span>Modo respaldo (sin ML)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="console-kpis">
+            <div class="ckpi">
+              <span class="ckpi-label">Capacidad física fija</span>
+              <div class="ckpi-val" id="kpi-cap">8 / 8 cajas</div>
+              <div class="ckpi-sub">Sin abrir cajas adicionales</div>
+            </div>
+            <div class="ckpi">
+              <span class="ckpi-label">Clientes en sala / atendidos</span>
+              <div class="ckpi-val"><span id="kpi-waiting">0</span> / <span id="kpi-served">0</span></div>
+              <div class="ckpi-sub">En espera activa / atendidos</div>
+            </div>
+            <div class="ckpi">
+              <span class="ckpi-label">Carga estimada promedio</span>
+              <div class="ckpi-val" id="kpi-load">0.0 min</div>
+              <div class="ckpi-sub" id="kpi-load-sub">Balanceo RO por carga observable</div>
+            </div>
+            <div class="ckpi">
+              <span class="ckpi-label">Pronóstico M4 (próx. 15 min)</span>
+              <div class="ckpi-val" id="kpi-m4">18 – 24 cli.</div>
+              <div class="ckpi-sub" id="kpi-m4-sub">Rango con incertidumbre (no exacto)</div>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <div class="lanes-stage" id="lanes-stage" aria-live="polite"></div>
+
+            <aside class="feed-panel" aria-label="Bitácora de decisiones del sistema">
+              <h4 class="feed-title">
+                <span>Decisiones del Orquestador</span>
+                <span id="sim-clock">00:00</span>
+              </h4>
+              <ul class="feed-list" id="feed-list"></ul>
+            </aside>
+          </div>
+
+          <div class="console-disclaimer">
+            <strong>Simulador interactivo de sala:</strong> demuestra en vivo la asignación por carga observable (RO), la recuperación automática de inasistencias, la operación continua en modo respaldo y la reasignación de cajas sin cortar filas.
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Recorrido operativo en 5 pasos</h3>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">1</span>
+            <h4>Ingreso y preparación</h4>
+            <p>En el canal inteligente, el cliente entra por QR o tótem y declara perfil de compra y preferencias opcionales (sin ejecutar pago).</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">2</span>
+            <h4>Confirmación de disponibilidad</h4>
+            <p>El sistema evalúa clientes esperando, cajas libres, tiempos estimados y restricciones de atención.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">3</span>
+            <h4>Llamado y asignación</h4>
+            <p>El motor selecciona la caja compatible según carga real. Si el cliente no llega, recupera o reasigna el turno.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">4</span>
+            <h4>Atención y cierre</h4>
+            <p>El cajero confirma llegada, inicia y cierra la atención con flujo ordenado y trazabilidad completa.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">5</span>
+            <h4>Redistribución de cajas</h4>
+            <p>El supervisor visualiza la sala. Antes de cambiar una caja de canal, siempre termina sus compromisos activos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03. TECNOLOGÍA -->
+    <section id="arquitectura" class="section" aria-labelledby="arq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">03 &middot; Arquitectura y resiliencia operacional</p>
+          <h2 id="arq-title">La IA pronostica, pero la operación diaria es segura y determinista</h2>
+          <p class="section-intro">
+            Los componentes cooperan de forma desacoplada: uno estima eventos futuros, otro decide la asignación óptima y el backend ejecuta cada movimiento con auditoría y respaldo.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-accent-emerald">
+            <h3>1. Motor de predicción (ML)</h3>
+            <p class="card-meta">scikit-learn &middot; Servido por API</p>
+            <p>Cuatro modelos estiman eventos futuros con rangos de incertidumbre, sin prometer horas exactas irreales:</p>
+            <ul class="clean-list">
+              <li><strong>M1:</strong> Tiempo restante de compra.</li>
+              <li><strong>M2:</strong> Duración estimada de atención en caja.</li>
+              <li><strong>M3:</strong> Tiempo de llegada del cliente al llamado.</li>
+              <li><strong>M4:</strong> Demanda próxima para anticipar horas punta.</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-navy">
+            <h3>2. Motor matemático (RO)</h3>
+            <p class="card-meta">Reglas causales de carga observable</p>
+            <p>
+              Estima la carga pendiente de cada caja (trabajo restante y clientes esperando), elige filas compatibles, respeta prioridades y puede redirigir un turno inteligente hacia una caja libre.
+            </p>
+            <p>
+              Reparte cajas entre canales usando admisiones de los últimos 15 minutos y demanda en espera. <strong>No depende de que el ML sea perfecto.</strong>
+            </p>
+          </article>
+
+          <article class="card card-accent-navy">
+            <h3>3. Backend, pantallas y datos</h3>
+            <p class="card-meta">FastAPI &middot; Python &middot; React &middot; TypeScript &middot; PostgreSQL &middot; Docker</p>
+            <p>
+              Administra turnos, reservas, prioridades, pagos de demo, recuperación de inasistencias y estados de caja. Actualiza pantallas de cliente, tótem, llamados, cajero y supervisor.
+            </p>
+            <p>
+              PostgreSQL resguarda estados, transacciones y auditoría; si falla la predicción, opera con un método alternativo.
+            </p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <strong>Decisión deliberada de alcance:</strong> quedan fuera las cámaras con visión computacional, las estaciones inteligentes, la apertura extra de cajas y los solvers pesados (CP-SAT). Eso reduce costos de despliegue, fricción operativa y riesgos de privacidad.
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. VALOR COMERCIAL Y METAS -->
+    <section id="valor" class="section section-alt" aria-labelledby="valor-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">04 &middot; Propuesta comercial e impacto esperado</p>
+          <h2 id="valor-title">Más ventas y mejor experiencia sin sumar cajas ni personal</h2>
+          <p class="section-intro">
+            Retail Flow AI apunta directamente al mayor dolor financiero de la hora punta: convertir el tiempo perdido en filas desbalanceadas en transacciones concretadas con la misma infraestructura actual.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span class="metric-badge badge-emerald">Objetivo comercial</span>
+            <p class="metric-value">+10%</p>
+            <h3>Transacciones en horas punta</h3>
+            <p>Meta de incremento de flujo de clientes atendidos en horarios peak al eliminar tiempos muertos y abandono de carros.</p>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-badge badge-emerald">Objetivo de experiencia</span>
+            <p class="metric-value">5 min</p>
+            <h3>Espera objetivo</h3>
+            <p>Experiencia predecible y ordenada que reduce la incertidumbre y mejora la percepción del local.</p>
+          </article>
+
+          <article class="metric-card">
+            <span class="metric-badge badge-emerald">Eficiencia de inversión</span>
+            <p class="metric-value">0 extra</p>
+            <h3>Mismas cajas, misma dotación</h3>
+            <p>Optimización 100% por software: sin abrir cajas adicionales, sin contratar más cajeros y sin obras físicas.</p>
+          </article>
+        </div>
+
+        <h3 class="subsection-title">Diferenciación frente a la gestión tradicional</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Dimensión</th>
+                <th scope="col">Gestión tradicional de filas</th>
+                <th scope="col">Retail Flow AI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Asignación de clientes</th>
+                <td>El cliente adivina qué fila avanzará más rápido; desbalance constante entre cajas.</td>
+                <td>Balanceo por carga real pendiente y compatibilidad de cada caja.</td>
+              </tr>
+              <tr>
+                <th scope="row">Inclusión de público</th>
+                <td>Fila física única o soluciones digitales que excluyen a quien no usa smartphone.</td>
+                <td>Modelo híbrido real: fila normal + código QR + tótem físico, sin apps obligatorias.</td>
+              </tr>
+              <tr>
+                <th scope="row">Reasignación de cajas</th>
+                <td>Manual y reactiva; suele cortar filas o generar confusión en sala.</td>
+                <td>Dinámica según demanda reciente (15 min), cerrando compromisos activos antes de cambiar.</td>
+              </tr>
+              <tr>
+                <th scope="row">Inversión y despliegue</th>
+                <td>Exige sumar cajeros o instalar hardware costoso (cámaras o estaciones inteligentes).</td>
+                <td>Software liviano que corre sobre las cajas y dotación que el comercio ya tiene.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. IMPLEMENTACIÓN Y ESCALABILIDAD -->
+    <section id="hoja-de-ruta" class="section" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">05 &middot; Implementación, escalabilidad y equipo</p>
+          <h2 id="roadmap-title">Diseñado para despegar rápido en un local y escalar a toda la cadena</h2>
+          <p class="section-intro">
+            Al no requerir cámaras ni remodelaciones físicas, Retail Flow AI permite iniciar un piloto acotado en una sucursal y replicar el despliegue de forma ágil con contenedores Docker.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-accent-emerald">
+            <h3>Fase 1 &middot; Despliegue piloto</h3>
+            <p class="card-meta">Inicio rápido sin fricción</p>
+            <p>Activación en un local real con código QR, tótem y pantallas de cajero y supervisor operando en paralelo a las filas tradicionales.</p>
+          </article>
+
+          <article class="card card-accent-navy">
+            <h3>Fase 2 &middot; Calibración y medición</h3>
+            <p class="card-meta">Datos reales del comercio</p>
+            <p>Ajuste fino de los cuatro modelos predictivos con la dinámica real de la tienda y medición directa del aumento de transacciones en hora punta.</p>
+          </article>
+
+          <article class="card card-accent-navy">
+            <h3>Fase 3 &middot; Integración y escala</h3>
+            <p class="card-meta">Expansión por sucursal</p>
+            <p>Conexión con POS, medios de pago, programas de fidelización y hardware físico (lectores e impresoras) para despliegue multicadena.</p>
+          </article>
+        </div>
+
+        <div class="grid-2 roadmap-grid">
+          <article class="card card-accent-emerald">
+            <h3>Arquitectura ya construida en código</h3>
+            <ul class="clean-list">
+              <li><strong>Núcleo híbrido completo:</strong> gestión de turnos, prioridades, reservas, recuperación de inasistencias y redistribución dinámica de cajas.</li>
+              <li><strong>Cuatro modelos predictivos por API:</strong> estimación de compra, duración, traslado y demanda con rangos de incertidumbre y respaldo automático.</li>
+              <li><strong>Cinco vistas dedicadas:</strong> cliente, tótem físico, pantalla de llamados, cajero y panel de supervisor.</li>
+              <li><strong>Escalabilidad modular:</strong> modelado para locales de 5, 8 y 12 cajas (e incluso formato de 1 caja).</li>
+            </ul>
+          </article>
+
+          <article class="card card-accent-navy">
+            <h3>Equipo multidisciplinario (4 integrantes)</h3>
+            <ul class="clean-list">
+              <li><strong>Interfaz de usuario:</strong> diseño y desarrollo de pantallas de cliente, tótem, llamados, cajero y supervisor.</li>
+              <li><strong>Backend y orquestación:</strong> gestión de turnos, estados de caja, recuperación de inasistencias y auditoría en PostgreSQL.</li>
+              <li><strong>Optimización matemática:</strong> motor de asignación (RO) y algoritmo de redistribución dinámica cada 15 minutos.</li>
+              <li><strong>Aprendizaje automático y datos:</strong> modelos predictivos M1–M4, modelamiento de incertidumbre y escenarios de evaluación.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS CLAVE -->
+    <section id="preguntas" class="section section-alt" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Preguntas frecuentes</p>
+          <h2 id="faq-title">Respuestas directas sobre operación y despliegue</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Qué pasa con los clientes que no tienen teléfono inteligente?</summary>
+            <p>Nadie queda excluido. Pueden usar la fila física tradicional como siempre o sacar un turno del canal inteligente desde un tótem físico en el local. Nunca se exige instalar una aplicación.</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>¿Qué ocurre si llaman a un cliente y no llega a la caja?</summary>
+            <p>El backend gestiona vencimientos y recupera o reasigna automáticamente el turno para no frenar la línea de cajas. Además, el modelo M3 estima el tiempo de llegada para calibrar el llamado.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo evitan desorden al cambiar una caja de canal?</summary>
+            <p>El supervisor visualiza la sala y antes de cambiar una caja entre canal normal e inteligente el sistema siempre termina sus compromisos activos.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Sirve tanto para supermercados medianos como para hipermercados?</summary>
+            <p>Sí. El sistema está modelado para locales de 5, 8 y 12 cajas —e incluso adaptable a formatos de 1 caja— y empaquetado con Docker, FastAPI, React y PostgreSQL para replicar el despliegue por sucursal sin rediseñar la solución.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="closing-statement">
+        En el retail, abrir una caja nueva cuesta dinero y personal; <span>ordenar las que ya existen cuesta inteligencia.</span>
+      </p>
+      <p class="footer-meta">
+        Retail Flow AI &middot; Hackathon del Comercio 2026 &middot; Cámara de Comercio de Santiago (Desafío D04)
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Menú móvil
+      var toggle = document.querySelector(".nav-toggle");
+      var nav = document.getElementById("main-nav");
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          nav.classList.toggle("is-open");
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            nav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // ================================================================
+      // Simulador Operativo Interactivo de Sala de Cajas (Retail Flow AI)
+      // ================================================================
+      var state = {
+        totalLanes: 8,
+        lanes: [],
+        running: false,
+        timer: null,
+        seconds: 0,
+        nextTicket: 101,
+        served: 0,
+        fallbackMode: false,
+        logs: []
+      };
+
+      var stageEl = document.getElementById("lanes-stage");
+      var feedEl = document.getElementById("feed-list");
+      var clockEl = document.getElementById("sim-clock");
+      var liveDot = document.getElementById("live-dot");
+      var btnToggle = document.getElementById("btn-toggle-run");
+      var lblNorm = document.getElementById("lbl-norm");
+      var lblSmart = document.getElementById("lbl-smart");
+      var kpiCap = document.getElementById("kpi-cap");
+      var kpiWaiting = document.getElementById("kpi-waiting");
+      var kpiServed = document.getElementById("kpi-served");
+      var kpiLoad = document.getElementById("kpi-load");
+      var kpiLoadSub = document.getElementById("kpi-load-sub");
+      var kpiM4 = document.getElementById("kpi-m4");
+      var kpiM4Sub = document.getElementById("kpi-m4-sub");
+      var modeLabel = document.getElementById("console-mode-label");
+      var chkFallback = document.getElementById("chk-fallback");
+
+      function formatClock(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function addLog(tagType, tagText, message) {
+        state.logs.unshift({
+          time: formatClock(state.seconds),
+          tagType: tagType,
+          tagText: tagText,
+          message: message
+        });
+        if (state.logs.length > 14) state.logs.pop();
+      }
+
+      function createCustomer(channel) {
+        var profiles = [
+          { label: "Canasta rápida", dur: 25 },
+          { label: "Compra media", dur: 45 },
+          { label: "Carro completo", dur: 70 }
+        ];
+        var p = profiles[Math.floor(Math.random() * profiles.length)];
+        var id = (channel === "smart" ? "QR-" : "N-") + (state.nextTicket++);
+        return {
+          id: id,
+          channel: channel,
+          profile: p.label,
+          duration: p.dur,
+          remaining: p.dur
+        };
+      }
+
+      function laneLoadSeconds(lane) {
+        var total = lane.current ? lane.current.remaining : 0;
+        for (var i = 0; i < lane.queue.length; i++) {
+          total += lane.queue[i].duration;
+        }
+        return total;
+      }
+
+      function initStore(numLanes) {
+        stopSimulation();
+        state.totalLanes = numLanes;
+        state.seconds = 0;
+        state.served = 0;
+        state.nextTicket = 101;
+        state.logs = [];
+        state.lanes = [];
+
+        var smartTarget = numLanes === 5 ? 3 : (numLanes === 8 ? 5 : 7);
+        var normalTarget = numLanes - smartTarget;
+
+        for (var i = 1; i <= numLanes; i++) {
+          var ch = i <= normalTarget ? "normal" : "smart";
+          state.lanes.push({
+            id: i,
+            channel: ch,
+            pendingChannel: null,
+            current: null,
+            queue: [],
+            flash: false
+          });
+        }
+
+        // Poblar con algunos clientes iniciales para que la sala se vea viva al instante
+        for (var k = 0; k < Math.min(numLanes, 6); k++) {
+          assignCustomer(k % 2 === 0 ? "smart" : "normal", true);
+        }
+
+        addLog("ro", "ORQUESTADOR", "Sala inicializada con " + numLanes + " cajas fijas (" + normalTarget + " normales / " + smartTarget + " inteligentes).");
+        render();
+      }
+
+      function assignCustomer(channel, silent) {
+        var cust = createCustomer(channel);
+        // Cajas disponibles del canal que NO estén en transición
+        var candidates = state.lanes.filter(function (l) {
+          return l.channel === channel && !l.pendingChannel;
+        });
+
+        // Si el canal inteligente está saturado pero hay una caja normal libre, RO puede redirigir controladamente
+        var redirected = false;
+        if (channel === "smart") {
+          var minSmartLoad = candidates.length ? Math.min.apply(null, candidates.map(laneLoadSeconds)) : 9999;
+          var freeNormal = state.lanes.find(function (l) {
+            return l.channel === "normal" && !l.pendingChannel && !l.current && l.queue.length === 0;
+          });
+          if (freeNormal && minSmartLoad > 60) {
+            candidates = [freeNormal];
+            redirected = true;
+          }
+        }
+
+        if (!candidates.length) {
+          candidates = state.lanes.filter(function (l) { return l.channel === channel; });
+        }
+
+        // Elegir caja óptima
+        var chosen = candidates[0];
+        if (channel === "normal") {
+          // Fila más corta
+          candidates.forEach(function (l) {
+            var countL = l.queue.length + (l.current ? 1 : 0);
+            var countC = chosen.queue.length + (chosen.current ? 1 : 0);
+            if (countL < countC) chosen = l;
+          });
+        } else {
+          // Motor RO: menor carga observable pendiente
+          candidates.forEach(function (l) {
+            if (laneLoadSeconds(l) < laneLoadSeconds(chosen)) chosen = l;
+          });
+        }
+
+        if (!chosen.current) {
+          chosen.current = cust;
+        } else {
+          chosen.queue.push(cust);
+        }
+        chosen.flash = true;
+
+        if (!silent) {
+          var estMin = (laneLoadSeconds(chosen) / 60).toFixed(1);
+          if (channel === "smart") {
+            if (redirected) {
+              addLog("ro", "MOTOR RO", cust.id + " redirigido de forma controlada a Caja " + chosen.id + " (libre) para evitar espera.");
+            } else if (state.fallbackMode) {
+              addLog("bkp", "RESPALDO", cust.id + " asignado a Caja " + chosen.id + " usando solo carga observable (ML desactivado).");
+            } else {
+              addLog("ro", "MOTOR RO", cust.id + " (" + cust.profile + ") → Caja " + chosen.id + " (carga estimada: " + estMin + " min).");
+            }
+          } else {
+            addLog("norm", "FILA NORMAL", cust.id + " orientado hacia Caja " + chosen.id + " (fila física más corta).");
+          }
+          render();
+          setTimeout(function () {
+            chosen.flash = false;
+            render();
+          }, 420);
+        }
+      }
+
+      function requestChannelShift(targetChannel) {
+        var sourceChannel = targetChannel === "smart" ? "normal" : "smart";
+        // Mantener al menos 1 caja en cada canal
+        var activeSource = state.lanes.filter(function (l) {
+          return l.channel === sourceChannel && !l.pendingChannel;
+        });
+        if (activeSource.length <= 1) {
+          addLog("sup", "SUPERVISOR", "Se mantiene al menos 1 caja en atención " + (sourceChannel === "normal" ? "normal" : "inteligente") + " para no excluir clientes.");
+          render();
+          return;
+        }
+
+        // Elegir la caja con menor carga pendiente para hacer la transición más limpia
+        activeSource.sort(function (a, b) { return laneLoadSeconds(a) - laneLoadSeconds(b); });
+        var lane = activeSource[0];
+
+        if (!lane.current && lane.queue.length === 0) {
+          lane.channel = targetChannel;
+          lane.pendingChannel = null;
+          addLog("sup", "SUPERVISOR", "Caja " + lane.id + " reasignada de inmediato a canal " + (targetChannel === "smart" ? "Inteligente" : "Normal") + " (sin compromisos activos).");
+        } else {
+          lane.pendingChannel = targetChannel;
+          addLog("sup", "SUPERVISOR", "Caja " + lane.id + " en transición a " + (targetChannel === "smart" ? "Inteligente" : "Normal") + ": cerrando compromisos activos antes de cambiar.");
+        }
+        render();
+      }
+
+      function simulateNoShow() {
+        var smartWithQueue = state.lanes.find(function (l) {
+          return l.channel === "smart" && l.queue.length > 0;
+        });
+        if (!smartWithQueue) {
+          assignCustomer("smart", true);
+          smartWithQueue = state.lanes.find(function (l) { return l.channel === "smart" && (l.queue.length > 0 || l.current); });
+        }
+        if (smartWithQueue) {
+          var missed = smartWithQueue.queue.length ? smartWithQueue.queue.shift() : smartWithQueue.current;
+          if (!smartWithQueue.queue.length && smartWithQueue.current === missed) {
+            smartWithQueue.current = null;
+          }
+          // Recuperar y reasignar al final de la caja inteligente con menor carga
+          var bestSmart = state.lanes
+            .filter(function (l) { return l.channel === "smart" && !l.pendingChannel; })
+            .sort(function (a, b) { return laneLoadSeconds(a) - laneLoadSeconds(b); })[0] || smartWithQueue;
+          bestSmart.queue.push(missed);
+          addLog("sup", "INASISTENCIA", "Turno " + missed.id + " no llegó al llamado en Caja " + smartWithQueue.id + ". Backend recuperó y reasignó el turno a Caja " + bestSmart.id + " sin frenar la fila.");
+          render();
+        }
+      }
+
+      function tick() {
+        state.seconds += 5;
+
+        state.lanes.forEach(function (lane) {
+          if (lane.current) {
+            lane.current.remaining -= 8;
+            if (lane.current.remaining <= 0) {
+              state.served += 1;
+              if (lane.queue.length > 0) {
+                lane.current = lane.queue.shift();
+              } else {
+                lane.current = null;
+                if (lane.pendingChannel) {
+                  lane.channel = lane.pendingChannel;
+                  lane.pendingChannel = null;
+                  addLog("sup", "SUPERVISOR", "Caja " + lane.id + " cerró sus compromisos activos y pasó a canal " + (lane.channel === "smart" ? "Inteligente" : "Normal") + ".");
+                }
+              }
+            }
+          } else if (lane.pendingChannel && lane.queue.length === 0) {
+            lane.channel = lane.pendingChannel;
+            lane.pendingChannel = null;
+          }
+        });
+
+        // Llegada orgánica de clientes durante la simulación en vivo
+        if (Math.random() < 0.72) {
+          assignCustomer(Math.random() < 0.6 ? "smart" : "normal", false);
+        } else {
+          render();
+        }
+      }
+
+      function startSimulation() {
+        if (state.running) return;
+        state.running = true;
+        btnToggle.textContent = "⏸ Pausar flujo";
+        liveDot.classList.add("running");
+        state.timer = setInterval(tick, 1200);
+      }
+
+      function stopSimulation() {
+        state.running = false;
+        btnToggle.textContent = "▶ Iniciar flujo en vivo";
+        liveDot.classList.remove("running");
+        if (state.timer) {
+          clearInterval(state.timer);
+          state.timer = null;
+        }
+      }
+
+      function render() {
+        var normCount = 0;
+        var smartCount = 0;
+        var totalWaiting = 0;
+        var totalLoadSec = 0;
+
+        state.lanes.forEach(function (l) {
+          if (l.channel === "normal") normCount++;
+          else smartCount++;
+          totalWaiting += l.queue.length + (l.current ? 1 : 0);
+          totalLoadSec += laneLoadSeconds(l);
+        });
+
+        lblNorm.textContent = String(normCount);
+        lblSmart.textContent = String(smartCount);
+        kpiCap.textContent = state.totalLanes + " / " + state.totalLanes + " cajas";
+        kpiWaiting.textContent = String(totalWaiting);
+        kpiServed.textContent = String(state.served);
+        clockEl.textContent = formatClock(state.seconds);
+
+        var avgMin = (totalLoadSec / Math.max(1, state.totalLanes) / 60).toFixed(1);
+        kpiLoad.textContent = avgMin + " min";
+
+        if (state.fallbackMode) {
+          modeLabel.textContent = "MODO RESPALDO ACTIVO: Predictor ML simulado fuera de línea → Motor RO asigna por carga observable";
+          kpiLoadSub.textContent = "Operación continua sin depender del ML";
+          kpiM4.textContent = "Respaldo RO";
+          kpiM4Sub.textContent = "Método alternativo activo ante fallo ML";
+        } else {
+          modeLabel.textContent = "Motor RO activo + Pronóstico M1–M4 (rangos de incertidumbre)";
+          kpiLoadSub.textContent = "Balanceo RO por carga observable";
+          var low = Math.max(8, Math.round(state.totalLanes * 2 + totalWaiting * 0.6));
+          var high = low + Math.max(4, Math.round(state.totalLanes * 0.7));
+          kpiM4.textContent = low + " – " + high + " cli.";
+          kpiM4Sub.textContent = "Rango con incertidumbre (no exacto)";
+        }
+
+        // Renderizar cajas
+        var lanesHtml = "";
+        state.lanes.forEach(function (l) {
+          var cls = "lane-card ";
+          var badgeCls = "";
+          var badgeTxt = "";
+
+          if (l.pendingChannel) {
+            cls += "is-transition";
+            badgeCls = "badge-tran";
+            badgeTxt = "Transición → " + (l.pendingChannel === "smart" ? "Intel." : "Norm.");
+          } else if (l.channel === "smart") {
+            cls += "is-smart";
+            badgeCls = "badge-smrt";
+            badgeTxt = "Inteligente";
+          } else {
+            cls += "is-normal";
+            badgeCls = "badge-norm";
+            badgeTxt = "Normal";
+          }
+          if (l.flash) cls += " flash";
+
+          var pct = 0;
+          var statusTxt = "Caja libre";
+          if (l.current) {
+            pct = Math.min(100, Math.max(8, Math.round(((l.current.duration - l.current.remaining) / l.current.duration) * 100)));
+            statusTxt = "Atendiendo " + l.current.id + " (" + l.current.profile + ")";
+          }
+
+          var qHtml = "";
+          if (l.queue.length === 0) {
+            qHtml = '<span class="q-pill" style="opacity:0.55;">Sin espera</span>';
+          } else {
+            l.queue.forEach(function (q) {
+              qHtml += '<span class="q-pill ' + (q.channel === "smart" ? "smart-q" : "") + '">' + q.id + '</span>';
+            });
+          }
+
+          var loadMin = (laneLoadSeconds(l) / 60).toFixed(1);
+
+          lanesHtml +=
+            '<div class="' + cls + '">' +
+              '<div class="lane-head">' +
+                '<span class="lane-id">Caja ' + l.id + '</span>' +
+                '<span class="lane-badge ' + badgeCls + '">' + badgeTxt + '</span>' +
+              '</div>' +
+              '<div class="lane-status">' + statusTxt + '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+              '<div class="queue-dots">' + qHtml + '</div>' +
+              '<div class="lane-foot">' +
+                '<span>En cola: <strong>' + l.queue.length + '</strong></span>' +
+                '<span>Carga: <strong>' + loadMin + ' min</strong></span>' +
+              '</div>' +
+            '</div>';
+        });
+        stageEl.innerHTML = lanesHtml;
+
+        // Renderizar bitácora
+        var feedHtml = "";
+        state.logs.forEach(function (item) {
+          var tClass = item.tagType === "ro" ? "tag-ro" : (item.tagType === "sup" ? "tag-sup" : (item.tagType === "bkp" ? "tag-bkp" : "tag-norm"));
+          feedHtml +=
+            '<li class="feed-item">' +
+              '<span class="feed-tag ' + tClass + '">' + item.tagText + '</span>' +
+              '<span style="color:#94A3B8;font-size:0.75rem;margin-right:0.35rem;">[' + item.time + ']</span>' +
+              item.message +
+            '</li>';
+        });
+        feedEl.innerHTML = feedHtml;
+      }
+
+      // Eventos
+      document.querySelectorAll(".store-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".store-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          initStore(parseInt(btn.getAttribute("data-lanes"), 10));
+        });
+      });
+
+      btnToggle.addEventListener("click", function () {
+        if (state.running) stopSimulation();
+        else startSimulation();
+      });
+
+      document.getElementById("btn-add-normal").addEventListener("click", function () {
+        assignCustomer("normal", false);
+      });
+
+      document.getElementById("btn-add-smart").addEventListener("click", function () {
+        assignCustomer("smart", false);
+      });
+
+      document.getElementById("btn-noshow").addEventListener("click", simulateNoShow);
+
+      document.getElementById("btn-reset").addEventListener("click", function () {
+        initStore(state.totalLanes);
+      });
+
+      document.getElementById("btn-more-smart").addEventListener("click", function () {
+        requestChannelShift("smart");
+      });
+
+      document.getElementById("btn-less-smart").addEventListener("click", function () {
+        requestChannelShift("normal");
+      });
+
+      chkFallback.addEventListener("change", function () {
+        state.fallbackMode = chkFallback.checked;
+        if (state.fallbackMode) {
+          addLog("bkp", "RESPALDO", "Predicción ML desactivada manualmente. El motor RO continúa operando con reglas causales de carga observable.");
+        } else {
+          addLog("ro", "MOTOR RO", "Pronóstico ML (M1–M4) restaurado con rangos de incertidumbre.");
+        }
+        render();
+      });
+
+      initStore(8);
+    })();
+  </script>
+</body>
+</html>

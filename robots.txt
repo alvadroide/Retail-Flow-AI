@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alvadroide.github.io/retail-flow-ai-pitch/sitemap.xml
