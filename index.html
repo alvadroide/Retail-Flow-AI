@@ -1558,8 +1558,6 @@
       [slTx, slTicket, slLift].forEach(function (el) {
         if (el) el.addEventListener("input", updateCalc);
       });
-      updateCalc();
-
       // ================================================================
       // 2. Demo Interactiva (Entrada -> IA -> Salida + Sala de Cajas)
       // ================================================================
@@ -1977,7 +1975,16 @@
         render();
       });
 
-      initStore(8);
+      function boot() {
+        updateCalc();
+        initStore(8);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
     })();
   </script>
 </body>
